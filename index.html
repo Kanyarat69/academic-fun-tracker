@@ -284,7 +284,6 @@
                 <th onclick="sortFaculty('faculty')">สังกัดรายวิชา</th>
                 <th style="text-align:right;" onclick="sortFaculty('courses')">จำนวนวิชาที่เปิด</th>
                 <th style="text-align:right;" onclick="sortFaculty('seats')">ที่นั่ง ลทบ.</th>
-                <th style="text-align:right;" onclick="sortFaculty('students')">นศ. (คน)</th>
                 <th class="col-pass" style="text-align:right;" onclick="sortFaculty('pass')">ผ่าน</th>
                 <th class="col-pass" style="text-align:right;" onclick="sortFaculty('passPct')">% ผ่าน</th>
                 <th class="col-fail" style="text-align:right;" onclick="sortFaculty('fail')">ไม่ผ่าน</th>
@@ -638,7 +637,7 @@
       tbody.innerHTML = rows.map((r, i) => `
         <tr>
           <td>${i + 1}</td><td>${escapeHtml(r.faculty)}</td>
-          <td style="text-align:right;">${fmt(r.courses)}</td><td style="text-align:right;">${fmt(r.seats)}</td><td style="text-align:right;">${fmt(r.students)}</td>
+          <td style="text-align:right;">${fmt(r.courses)}</td><td style="text-align:right;">${fmt(r.seats)}</td>
           ${passCells(r)}${failCells(r)}
           <td style="text-align:center;"><button type="button" class="btn btn-outline btn-sm drill-btn">ดูวิชา</button></td>
         </tr>
@@ -656,7 +655,7 @@
         tfoot.innerHTML = `
           <tr>
             <td colspan="2">รวมทั้งหมด</td>
-            <td style="text-align:right;">${fmt(sum.courses)}</td><td style="text-align:right;">${fmt(sum.seats)}</td><td style="text-align:right;">${fmt(sum.students)}</td>
+            <td style="text-align:right;">${fmt(sum.courses)}</td><td style="text-align:right;">${fmt(sum.seats)}</td>
             ${cfg.showPass ? `<td style="text-align:right;">${fmt(sum.pass)}</td><td style="text-align:right;">${pct(sum.pass, sum.seats)}</td>` : ''}
             ${cfg.showFail ? `
               <td style="text-align:right;">${fmt(sum.fail)}</td><td style="text-align:right;">${pct(sum.fail, sum.seats)}</td>
@@ -789,8 +788,8 @@
     function exportFacultyCsv() {
       const dataset = Core.buildFacultyAnalysisDataset ? Core.buildFacultyAnalysisDataset(state.data, state.mode) : null;
       downloadCsv(`faculty_summary_${state.mode}.csv`,
-        ['สังกัดรายวิชา', 'จำนวนวิชาที่เปิด', 'ที่นั่ง ลทบ.', 'นศ. (คน)', 'ผ่าน', '% ผ่าน', 'ไม่ผ่าน', '% ไม่ผ่าน', 'F/U', '% F/U', 'NE', '% NE', 'I', '% I', 'W', '% W', 'ไม่มีเกรด', '% ไม่มีเกรด'],
-        (dataset ? dataset.rows : []).map(r => [r.faculty, r.courses, r.seats, r.students, r.pass, r.pctPass, r.fail, r.pctFail, r.fu, r.pctFu, r.ne, r.pctNe, r.i, r.pctI, r.w, r.pctW, r.noGrade, r.pctNoGrade])
+        ['สังกัดรายวิชา', 'จำนวนวิชาที่เปิด', 'ที่นั่ง ลทบ.', 'ผ่าน', '% ผ่าน', 'ไม่ผ่าน', '% ไม่ผ่าน', 'F/U', '% F/U', 'NE', '% NE', 'I', '% I', 'W', '% W', 'ไม่มีเกรด', '% ไม่มีเกรด'],
+        (dataset ? dataset.rows : []).map(r => [r.faculty, r.courses, r.seats, r.pass, r.pctPass, r.fail, r.pctFail, r.fu, r.pctFu, r.ne, r.pctNe, r.i, r.pctI, r.w, r.pctW, r.noGrade, r.pctNoGrade])
       );
       showToast('ส่งออก CSV รายคณะเรียบร้อย');
     }
